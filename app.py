@@ -515,14 +515,12 @@ with tab_about:
         with chart_col:
             with st.container(border=True):
                 st.markdown("#### توازن الفئات")
-                st.bar_chart(
-                    pd.DataFrame(
-                        {"عدد المعاملات": [normal_count, fraud_count]},
-                        index=["سليمة", "احتيالية"],
-                    ),
-                    horizontal=True,
-                    color="#4c68d7",
-                )
+                total_count = normal_count + fraud_count
+                for label, count in (("سليمة", normal_count), ("احتيالية", fraud_count)):
+                    st.progress(
+                        count / total_count if total_count else 0,
+                        text=f"{label} · {count:,} معاملة",
+                    )
         with summary_col:
             with st.container(border=True):
                 st.markdown("#### جودة البيانات")
